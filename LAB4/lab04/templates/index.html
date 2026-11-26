@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторная работа №4</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+<header><h1>Лабораторная работа №4</h1><p>Вариант 10 — алгоритмы отсечения</p></header>
+<main>
+<section class="panel">
+<h2>Параметры отсечения</h2>
+<label>Алгоритм
+<select id="mode">
+<option value="rectangle">Сазерленд—Коэн: прямоугольное окно</option>
+<option value="polygon">Кирус—Бек: отсечение ОТРЕЗКОВ выпуклым многоугольником</option>
+</select></label>
+<div id="rectangleFields">
+<h3>Прямоугольное окно</h3>
+<div class="fields">
+<label>Xmin<input id="xmin" type="number" value="-5" step="any"></label>
+<label>Ymin<input id="ymin" type="number" value="-4" step="any"></label>
+<label>Xmax<input id="xmax" type="number" value="5" step="any"></label>
+<label>Ymax<input id="ymax" type="number" value="4" step="any"></label>
+</div></div>
+<div id="polygonFields" hidden>
+<h3>Вершины выпуклого многоугольника</h3>
+<p class="hint">По одной вершине на строку: X Y. Вершины вводить последовательно по контуру.</p>
+<textarea id="polygon" rows="5">-4 -3
+4 -3
+5 2
+0 5
+-5 2</textarea>
+</div>
+<h3>Исходные отрезки</h3>
+<p class="hint">Одна строка: X1 Y1 X2 Y2.</p>
+<textarea id="segments" rows="7">-8 0 8 0
+-7 -5 7 5
+-2 -7 -2 7
+-8 5 -6 7
+1 1 7 7
+-10 -2 10 -2</textarea>
+<div class="buttons"><button id="clip">Выполнить отсечение</button><button id="example" class="secondary">Вернуть пример</button></div>
+<h3>Загрузка входного TXT-файла</h3>
+<p class="hint">Формат: n, затем n строк X1 Y1 X2 Y2, затем Xmin Ymin Xmax Ymax.</p>
+<input id="file" type="file" accept=".txt">
+<div id="status">Готово к работе.</div><div id="summary"></div>
+</section>
+<section class="visual">
+<div class="canvas-title"><h2>Визуализация</h2><span>Синий — исходные; красный — окно; зелёный — видимые части</span></div>
+<canvas id="canvas" width="1000" height="700"></canvas>
+<div class="legend"><span><i class="blue"></i>Исходные отрезки</span><span><i class="red"></i>Отсекающая область</span><span><i class="green"></i>Видимые части</span></div>
+</section></main>
+<script src="{{ url_for('static',filename='app.js') }}"></script>
+</body></html>
