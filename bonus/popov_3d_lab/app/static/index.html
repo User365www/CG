@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3D-фамилия Попов | Лабораторная работа</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <div class="eyebrow">ЛАБОРАТОРНАЯ РАБОТА · КОМПЬЮТЕРНАЯ ГРАФИКА</div>
+            <h1>Трёхмерный текстовый объект</h1>
+            <p class="subtitle">Построение, текстурирование и преобразование фамилии «ПОПОВ»</p>
+        </div>
+        <div class="python-mark"><span class="mark-dot"></span> Python · Flask</div>
+    </header>
+
+    <main class="layout">
+        <section class="visual-section panel">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">ВИЗУАЛИЗАЦИЯ</span>
+                    <h2>Объёмная модель</h2>
+                </div>
+                <span class="live-tag"><span></span> 3D-сцена</span>
+            </div>
+            <div class="canvas-wrap">
+                <canvas id="scene" aria-label="Трёхмерная модель фамилии Попов"></canvas>
+                <div class="canvas-hint">Мышь: зажмите и тяните · Тачпад: проведите двумя пальцами</div>
+                <div class="canvas-loading" id="loading">Построение модели…</div>
+            </div>
+            <div class="model-stats">
+                <div class="stat"><span>Вершины</span><strong id="vertex-count">—</strong></div>
+                <div class="stat"><span>Грани</span><strong id="face-count">—</strong></div>
+                <div class="stat"><span>Текстура</span><strong>RGB / PNG</strong></div>
+                <div class="stat"><span>Глубина</span><strong>0.34 ед.</strong></div>
+            </div>
+        </section>
+
+        <aside class="side-column">
+            <section class="panel controls-panel">
+                <div class="section-heading compact">
+                    <div>
+                        <span class="section-kicker">УПРАВЛЕНИЕ</span>
+                        <h2>Преобразования</h2>
+                    </div>
+                    <button class="reset-button" id="reset" type="button">Сбросить</button>
+                </div>
+
+                <div class="control-group">
+                    <div class="group-title"><span class="group-icon">↗</span> Перемещение</div>
+                    <label class="range-row">
+                        <span>Ось X</span><input data-control="tx" type="range" min="-5" max="5" step="0.1" value="0">
+                        <output data-value="tx">0.0</output>
+                    </label>
+                    <label class="range-row">
+                        <span>Ось Y</span><input data-control="ty" type="range" min="-5" max="5" step="0.1" value="0">
+                        <output data-value="ty">0.0</output>
+                    </label>
+                    <label class="range-row">
+                        <span>Ось Z</span><input data-control="tz" type="range" min="-5" max="5" step="0.1" value="0">
+                        <output data-value="tz">0.0</output>
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <div class="group-title"><span class="group-icon">⟳</span> Вращение</div>
+                    <label class="range-row">
+                        <span>Вокруг X</span><input data-control="rx" type="range" min="-180" max="180" step="1" value="18">
+                        <output data-value="rx">18°</output>
+                    </label>
+                    <label class="range-row">
+                        <span>Вокруг Y</span><input data-control="ry" type="range" min="-180" max="180" step="1" value="-25">
+                        <output data-value="ry">−25°</output>
+                    </label>
+                    <label class="range-row">
+                        <span>Вокруг Z</span><input data-control="rz" type="range" min="-180" max="180" step="1" value="0">
+                        <output data-value="rz">0°</output>
+                    </label>
+                </div>
+
+                <div class="control-group last-group">
+                    <div class="group-title"><span class="group-icon">⤢</span> Масштабирование</div>
+                    <label class="range-row">
+                        <span>Коэффициент</span><input data-control="scale" type="range" min="0.3" max="2.0" step="0.05" value="1">
+                        <output data-value="scale">1.00</output>
+                    </label>
+                </div>
+            </section>
+
+            <section class="panel matrix-panel">
+                <div class="section-heading compact">
+                    <div>
+                        <span class="section-kicker">ЧИСЛЕННЫЙ РЕЗУЛЬТАТ</span>
+                        <h2>Матрица преобразования</h2>
+                    </div>
+                    <span class="matrix-size">4 × 4</span>
+                </div>
+                <div class="matrix-wrap">
+                    <table class="matrix-table" aria-label="Итоговая матрица преобразования">
+                        <tbody id="matrix-body">
+                            <tr><td>1.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr>
+                            <tr><td>0.000</td><td>1.000</td><td>0.000</td><td>0.000</td></tr>
+                            <tr><td>0.000</td><td>0.000</td><td>1.000</td><td>0.000</td></tr>
+                            <tr><td>0.000</td><td>0.000</td><td>0.000</td><td>1.000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="matrix-note">M = T · Rz · Ry · Rx · S</p>
+            </section>
+        </aside>
+    </main>
+
+    <footer>
+        <span>Модель строится из массива координат вершин и массива индексов граней.</span>
+        <span id="status">Ожидание данных…</span>
+    </footer>
+</body>
+</html>
